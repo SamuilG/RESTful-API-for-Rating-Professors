@@ -20,15 +20,15 @@ professors. The schema consists of the following tables:
 Professor
 
 - professor_id (CharField, max_length=10, unique)
-    o A unique identifier (e.g., "BH1", "MJ1").
+    - A unique identifier (e.g., "BH1", "MJ1").
 - name (CharField, max_length=255)
-    o The full name of the professor.
+    - The full name of the professor.
 
 Module
 - module_code (CharField, max_length=10, unique)
-o A unique code for the module (e.g., "TT1", "S1").
+    - A unique code for the module (e.g., "TT1", "S1").
 - name (CharField, max_length=255)
-o The name of the module.
+    - The name of the module.
 
 ModuleInstance: Represents a specific instance of a taught module.
 - ForeignKey to Module: Each instance is associated with one module.
@@ -58,8 +58,8 @@ endpoint adheres to REST constraints and offloads data processing to the server.
 Endpoints Overview
 
 - Register User
-    o URL: /api/register/
-    o Method: POST
+    - URL: /api/register/
+    - Method: POST
 
 
 ```
@@ -71,8 +71,8 @@ Endpoints Overview
        ▪ On error: JSON error message with status code.
 ```
 - Login
-    o URL: /api/login/
-    o Method: POST
+    - URL: /api/login/
+    - Method: POST
 ```
     o Request Data:
        {"username": "sami", "password": "sami"}
@@ -82,8 +82,8 @@ Endpoints Overview
        ▪ On failure: Error message (HTTP 401).
 ```
 - Logout
-    o URL: /api/logout/
-    o Method: POST
+    - URL: /api/logout/
+    - Method: POST
 ```
     o Response:
        ▪ On success:
@@ -91,8 +91,8 @@ Endpoints Overview
        ▪ On failure: Error message (HTTP 401).
 ```
 - List Module Instances
-    o URL: /api/list/
-    o Method: GET
+    - URL: /api/list/
+    - Method: GET
 ```
     o Response Data: A JSON array of module instances.
        Each object includes:
@@ -101,16 +101,16 @@ Endpoints Overview
              name).
 ```
 - View Overall Professor Ratings
-    o URL: /api/view/
-    o Method: GET
+    - URL: /api/view/
+    - Method: GET
 ```
     o Response Data: A JSON array.
        ▪ Each object includes professor_id, name, and averageRating
           (represented as a string of stars, e.g., "*****").
 ```
 - View Average Rating for a Specific Professor in a Module
-    o URL: /api/average/<professor_id>/<module_code>/
-    o Method: GET
+    - URL: /api/average/<professor_id>/<module_code>/
+    - Method: GET
 ```
     o Response Data:
        ▪ A JSON object containing:
@@ -122,8 +122,8 @@ Endpoints Overview
 ```
 
 - Rate a Professor
-    o URL: /api/rate/
-    o Method: POST
+    - URL: /api/rate/
+    - Method: POST
 ```
     o Request Data:
        {"professor_id": "JS1", "module_code": "P1", "year": 202 0 , "semester": 1 ,
@@ -166,28 +166,28 @@ clear and presentable way.
 ### Using the client
 
 To run the client, first ensure that Python 3 and the requests library are installed. If not, install
-requests using pip install requests
+requests using ```pip install requests```
 
-Then, execute the client script from the command line python client.py
+Then, execute the client script from the command line ```python client.py```
 
 
 The client will automatically connect to https://sc22sg.pythonanywhere.com/api. Once
 running, the available commands are:
 
-- register: Prompts for username, email, and password, then registers a new user.
+- ```register```: Prompts for username, email, and password, then registers a new user.
     (Note: Error message shows if the user is logged in.)
-- login sc22sg.pythonanywhere.com: Prompts for username and password, and sets
+- ```login sc22sg.pythonanywhere.com```: Prompts for username and password, and sets
     the client as logged in upon successful authentication.
-- logout: Logs out the current user.
-- list: Retrieves and displays (formatted in a table) a list of all module instances along
+- ```logout```: Logs out the current user.
+- ```list```: Retrieves and displays (formatted in a table) a list of all module instances along
     with the professors teaching them.
-- view: Displays the overall ratings of all professors in the system.
-- average <professor_id> <module_code>: Displays the average rating for the
+- ```view```: Displays the overall ratings of all professors in the system.
+- ```average <professor_id> <module_code>```: Displays the average rating for the
     specified professor in the specified module.
-- rate <professor_id> <module_code> <year> <semester> <rating>: Submits a
+- ```rate <professor_id> <module_code> <year> <semester> <rating>```: Submits a
     rating (integer between 1 and 5) for the specified professor in the specified module
     instance. (Note: Only logged in users are allowed to submit ratings.)
-- exit: Exits the application.
+- ```exit```: Exits the application.
 
 Additionally, clear error messages are shown if the server response is not valid JSON or if the
 input has been formatted incorrectly.
